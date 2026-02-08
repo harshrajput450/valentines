@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneha 💖 Valentine Fun</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    color: #333;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #fff;
+    margin-top: 30px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+
+.day {
+    display: none;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.8s ease;
+}
+
+.day.active {
+    display: block;
+}
+
+h2 {
+    color: #ff3366;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+button {
+    background: linear-gradient(45deg, #ff3366, #ff5e8e);
+    border: none;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(255,51,102,0.4);
+}
+
+img {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    font-size: 1rem;
+    width: 80%;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0.8; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    top: 0;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.line-btn {
+    background: transparent;
+    color: #ff3366;
+    border: 2px solid #ff3366;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine’s Week, Sneha 💖</h1>
+
+<div class="container">
+
+<!-- Rose Day -->
+<div id="rose" class="day active">
+    <h2>🌹 Rose Day</h2>
+    <p>You’re hotter than a summer rose 🌸🔥</p>
+    <button onclick="nextDay('propose')">Next 💕</button>
+</div>
+
+<!-- Propose Day + Funny Love Game -->
+<div id="propose" class="day">
+    <h2>💭 Propose Day</h2>
+    <p>Guess what I find irresistible about you? 😏</p>
+    <select id="love-game">
+        <option value="">Pick one</option>
+        <option value="smile">Your smile 😍</option>
+        <option value="laugh">Your laugh 😄</option>
+        <option value="eyes">Your eyes 👀</option>
+        <option value="quirk">Your funny quirks 🤪</option>
+    </select>
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="game-result" style="margin-top:10px;"></p>
+    <button onclick="nextDay('chocolate')">Next 🍫</button>
+</div>
+
+<!-- Chocolate Day with Pickup Line -->
+<div id="chocolate" class="day">
+    <h2>🍫 Chocolate Day</h2>
+    <p>Sweet as chocolate… hotter than chili 🌶️🍫</p>
+    <button class="line-btn" onclick="randomPickup('chocolate')">Get Hot Line 🔥</button>
+    <p id="chocolate-line" style="margin-top:10px;"></p>
+    <button onclick="nextDay('teddy')">Next 🧸</button>
+</div>
+
+<!-- Teddy Day -->
+<div id="teddy" class="day">
+    <h2>🧸 Teddy Day</h2>
+    <p>Hug me through this teddy… and imagine I’m whispering flirty lines 😏</p>
+    <button class="line-btn" onclick="randomPickup('teddy')">Flirty Whisper 💌</button>
+    <p id="teddy-line" style="margin-top:10px;"></p>
+    <button onclick="nextDay('promise')">Next 🤍</button>
+</div>
+
+<!-- Promise Day -->
+<div id="promise" class="day">
+    <h2>🤞 Promise Day</h2>
+    <p>No boring promises… just fun vibes 😄</p>
+    <button class="line-btn" onclick="randomPickup('promise')">Fun Line 🎉</button>
+    <p id="promise-line" style="margin-top:10px;"></p>
+    <button onclick="nextDay('hug')">Next 🤗</button>
+</div>
+
+<!-- Hug Day -->
+<div id="hug" class="day">
+    <h2>🤗 Hug Day</h2>
+    <p>Hug me and let’s play a mini game… spin the heart! 💖</p>
+    <button onclick="spinHeart()">Spin Heart 🎡</button>
+    <p id="hug-result" style="margin-top:10px;"></p>
+    <button onclick="nextDay('kiss')">Next 😘</button>
+</div>
+
+<!-- Kiss Day -->
+<div id="kiss" class="day">
+    <h2>😘 Kiss Day</h2>
+    <p>A kiss a day keeps boredom away 😏💋</p>
+    <button class="line-btn" onclick="randomPickup('kiss')">Hot Line 🔥</button>
+    <p id="kiss-line" style="margin-top:10px;"></p>
+    <button onclick="nextDay('valentine')">Next ❤️</button>
+</div>
+
+<!-- Valentine Day -->
+<div id="valentine" class="day">
+    <h2>❤️ Valentine’s Day</h2>
+    <p>Surprise! 🎉💖 You unlocked all the flirty lines and games 😎</p>
+    <button onclick="showConfetti()">Click for Confetti 🎊</button>
+</div>
+
+</div>
+
+<script>
+// Navigation
+function nextDay(id) {
+    document.querySelectorAll('.day').forEach(d => d.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// Funny love game
+function checkAnswer() {
+    const val = document.getElementById('love-game').value;
+    const res = document.getElementById('game-result');
+    if(val === "smile") res.textContent = "Yes! Your smile melts me 😍";
+    else if(val === "laugh") res.textContent = "Haha, your laugh is addictive 😄";
+    else if(val === "eyes") res.textContent = "Those eyes… can hypnotize 😏";
+    else if(val === "quirk") res.textContent = "Your quirks are my favorite 🤪";
+    else res.textContent = "Pick something 😆";
+}
+
+// Random Pickup Lines
+const lines = {
+    chocolate: [
+        "If you were chocolate, I’d never share you 🍫🔥",
+        "You melt my heart faster than chocolate in the sun."
+    ],
+    teddy: [
+        "Cuddling with you is better than any teddy 🧸💌",
+        "Hug me and let me whisper something naughty 😏"
+    ],
+    promise: [
+        "Roses are red, kisses are sweet… Wanna make my heart skip a beat?😄",
+        "You + Me + Today = Perfect"
+    ],
+    kiss: [
+        "A kiss is the shortest distance between us 💋",
+        "Your lips must be tired… from being on my mind 😏"
+    ]
+};
+
+function randomPickup(day) {
+    const arr = lines[day];
+    const pick = arr[Math.floor(Math.random() * arr.length)];
+    document.getElementById(`${day}-line`).textContent = pick;
+}
+
+// Spin the Heart Mini-Game
+function spinHeart() {
+    const hearts = [
+        "💖 You’re my favorite distraction 😘",
+        "💘 You make my heart skip beats 😏",
+        "❤️ Warning: You’re too cute! 😍"
+    ];
+    const pick = hearts[Math.floor(Math.random() * hearts.length)];
+    document.getElementById('hug-result').textContent = pick;
+}
+
+// Floating hearts animation
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// Confetti Surprise
+function showConfetti() {
+    for(let i=0; i<100; i++){
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background = ['#ff3366','#ff6699','#ffccff','#ff99cc'][Math.floor(Math.random()*4)];
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
+
